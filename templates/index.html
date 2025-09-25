@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Калькулятор детерминанта</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />  
+    <!-- не менять а то капзда!!! -->
+</head>
+
+<body>
+    <div>
+        <h1>Калькулятор детерминанта матрицы</h1>
+        <div class="controls">
+            <form id="size-form" method="get" action="/">
+                <label for="size">Размер матрицы (n x n): </label>
+                <select id="size" name="n" onchange="document.getElementById('size-form').submit()">
+                    {% for k in range(1,11) %}
+                    <option value="{{k}}" {% if k==n %}selected{% endif %}>{{k}} × {{k}}</option>
+                    {% endfor %}
+                </select>
+                <span class="small">(выберите размер и страница перезагрузится для ввода чисел)</span>
+            </form>
+        </div>
+
+        <form method="post" action="/compute">
+            <input type="hidden" name="size" value="{{n}}" />
+            <div class="grid" id="matrix-grid" style="grid-template-columns: repeat({{n}}, auto);">
+                {% for i in range(n) %}
+                {% for j in range(n) %}
+                <input name="cell-{{i}}-{{j}}" type="number" step="any" placeholder="a{{i+1}}{{j+1}}" />
+                {% endfor %}
+                {% endfor %}
+            </div>
+
+            <div style="margin-top:12px">
+                <button type="submit">Решить</button>
+                <button type="reset">Сброс</button>
+            </div>
+        </form>
+
+        {% if result %}
+        <div class="result">Результат: {{ result }}</div>
+        {% endif %}
+
+        <p class="small">Подсказка: не надо делать то что не надо, больше 10 не смейте пихать, дырка не резиновая!</p>
+    </div>
+    
+    <img src="{{ url_for('static', filename='f3.jpg') }}" alt="ава" style="width: 300px; height: 300px; position: absolute; top: 0; right: 0;">
+    <span style="position: absolute; top: 310px; right: 50px; color: rgb(255, 0, 85);">РЕАЛЬНЫЙ ВЫШМАТ ПРЕПОД</span>
+
+    <h1 style="text-align: center; font-size: large;">ПОКА РЕШАЕШЬ ЭТУ ХРЕНЬ ПОСЛУШАЙ РЕАЛЬНУЮ МУЗЫКУ</h1>
+    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3sc9J5yO4vMKIP41UcKB8I?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+    <h1 style="text-align: center; font-size: larger; color: rgb(255, 0, 85);">СЕКРЕТНАЯ ГАЛЛЕРЕЯ</h1>
+    <div>    
+        <img src="{{ url_for('static', filename='h-1.jpg') }}" alt="г1" class="gal">
+        <img src="{{ url_for('static', filename='h-2.jpg') }}" alt="г2" class="gal">
+        <img src="{{ url_for('static', filename='h-3.jpg') }}" alt="г3" class="gal">
+        <img src="{{ url_for('static', filename='h-4.jpg') }}" alt="г4" class="gal">
+        <img src="{{ url_for('static', filename='h-5.jpg') }}" alt="г5" class="gal">
+        <img src="{{ url_for('static', filename='iifoto.jpg') }}" alt="г-г" class="gg">
+    </div>
+    <h1>САЙТ БЫЛ СДЕЛАН В 4 УТРА И Я ОЧЕНЬ ХОТЕЛ СПАТЬ ЗА ВСЁ ЧТО ТУТ ПРЕДСТАВЛЕНО НЕ ОТВЕЧАЮ И ВООБЩЕ УТРОМ Я ДРУГОЙ ЧЕЛОВЕК КЧАУ СПОКИ НОКИ</h1>
+
+</body>
+
+</html>
